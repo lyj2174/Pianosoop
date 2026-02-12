@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Check, CalendarPlus, RefreshCw, XCircle, Info } from "lucide-react"
 import { mockNotifications } from "@/lib/mock-data"
 import type { Notification } from "@/lib/types"
@@ -31,8 +31,35 @@ const typeConfig: Record<
   },
 }
 
+function formatTimeStatic(dateStr: string) {
+  const d = new Date(dateStr)
+  return d.toLocaleDateString("ko-KR", { month: "short", day: "numeric" })
+}
+
+function formatTimeRelative(dateStr: string) {
+  const d = new Date(dateStr)
+  const now = new Date()
+  const diffMs = now.getTime() - d.getTime()
+  const diffH = Math.floor(diffMs / (1000 * 60 * 60))
+  const diffD = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+
+  if (diffH < 1) return "방금 전"
+  if (diffH < 24) return `${diffH}시간 전`
+  if (diffD < 7) return `${diffD}일 전`
+  return d.toLocaleDateString("ko-KR")
+}
+
+function formatTime(dateStr: string) {
+  return formatTimeRelative(dateStr)
+}
+
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState(mockNotifications)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const unreadCount = notifications.filter((n) => !n.read).length
 
@@ -44,19 +71,6 @@ export default function NotificationsPage() {
 
   const markAllAsRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
-  }
-
-  const formatTime = (dateStr: string) => {
-    const d = new Date(dateStr)
-    const now = new Date()
-    const diffMs = now.getTime() - d.getTime()
-    const diffH = Math.floor(diffMs / (1000 * 60 * 60))
-    const diffD = Math.floor(diffMs / (1000 * 60 * 60 * 24))
-
-    if (diffH < 1) return "방금 전"
-    if (diffH < 24) return `${diffH}시간 전`
-    if (diffD < 7) return `${diffD}일 전`
-    return d.toLocaleDateString("ko-KR")
   }
 
   return (
@@ -116,7 +130,7 @@ export default function NotificationsPage() {
                       )}
                     </div>
                     <span className="shrink-0 text-xs text-muted-foreground/60">
-                      {formatTime(notification.createdAt)}
+                      {mounted ? formatTimeRelative(notification.createdAt) : formatTimeStatic(notification.createdAt)}
                     </span>
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">

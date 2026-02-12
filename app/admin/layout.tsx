@@ -1,5 +1,7 @@
+"use client"
+
 import React from "react"
-import AdminSidebar from "@/components/admin-sidebar"
+import AdminSidebar, { MobileAdminHeader } from "@/components/admin-sidebar"
 
 export default function AdminLayout({
   children,
@@ -8,10 +10,20 @@ export default function AdminLayout({
 }) {
   return (
     <div className="flex h-screen overflow-hidden bg-background">
+      {/* Desktop sidebar */}
       <AdminSidebar />
-      <main className="flex-1 overflow-y-auto">
-        {children}
-      </main>
+
+      {/* Main content area */}
+      <div className="flex flex-1 flex-col overflow-hidden">
+        {/* Mobile header - hidden on lg+ */}
+        <div className="lg:hidden">
+          <MobileAdminHeader />
+        </div>
+
+        <main className="flex-1 overflow-y-auto">
+          {children}
+        </main>
+      </div>
     </div>
   )
 }

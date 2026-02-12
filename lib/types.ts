@@ -38,6 +38,7 @@ export interface LessonReservation {
   startTime: string
   endTime: string
   type: "lesson" | "practice"
+  roomNumber?: number
   status: "confirmed" | "pending" | "cancelled" | "changed"
 }
 

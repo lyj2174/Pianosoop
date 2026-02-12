@@ -35,6 +35,26 @@ const statusColor: Record<string, string> = {
   changed: "bg-[hsl(28,60%,50%)]",
 }
 
+function CalendarEmptyIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+      <line x1="16" y1="2" x2="16" y2="6" />
+      <line x1="8" y1="2" x2="8" y2="6" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+    </svg>
+  )
+}
+
 export default function AdminCalendar() {
   const today = new Date()
   const [currentYear, setCurrentYear] = useState(today.getFullYear())
@@ -91,19 +111,19 @@ export default function AdminCalendar() {
   )
 
   return (
-    <div className="flex h-full flex-col gap-6 p-6 lg:flex-row lg:p-8">
+    <div className="flex h-full flex-col gap-4 p-4 sm:gap-6 sm:p-6 lg:flex-row lg:p-8">
       {/* Calendar */}
       <div className="flex-1">
         {/* Header */}
-        <div className="mb-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <h2 className="font-serif text-2xl font-bold text-foreground">
+        <div className="mb-4 flex items-center justify-between sm:mb-6">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <h2 className="font-serif text-lg font-bold text-foreground sm:text-2xl">
               {currentYear}년 {MONTHS[currentMonth]}
             </h2>
             <button
               type="button"
               onClick={goToToday}
-              className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-lg border border-border bg-card px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:px-3 sm:py-1.5 sm:text-xs"
             >
               오늘
             </button>
@@ -129,11 +149,11 @@ export default function AdminCalendar() {
         </div>
 
         {/* Day headers */}
-        <div className="mb-2 grid grid-cols-7 gap-px">
+        <div className="mb-1 grid grid-cols-7 gap-px sm:mb-2">
           {DAYS.map((day, i) => (
             <div
               key={day}
-              className={`py-2 text-center text-xs font-medium ${
+              className={`py-1 text-center text-[11px] font-medium sm:py-2 sm:text-xs ${
                 i === 0
                   ? "text-destructive/70"
                   : i === 6
@@ -151,7 +171,7 @@ export default function AdminCalendar() {
           {calendarCells.map((day, idx) => {
             if (day === null) {
               return (
-                <div key={`empty-${idx}`} className="min-h-[100px] bg-card/50" />
+                <div key={`empty-${idx}`} className="min-h-[52px] bg-card/50 sm:min-h-[80px] lg:min-h-[100px]" />
               )
             }
 
@@ -166,12 +186,12 @@ export default function AdminCalendar() {
                 key={dateStr}
                 type="button"
                 onClick={() => setSelectedDate(dateStr)}
-                className={`group relative min-h-[100px] bg-card p-2 text-left transition-colors hover:bg-secondary/50 ${
+                className={`group relative min-h-[52px] bg-card p-1 text-left transition-colors hover:bg-secondary/50 sm:min-h-[80px] sm:p-1.5 lg:min-h-[100px] lg:p-2 ${
                   isSelected ? "bg-accent/60 ring-1 ring-inset ring-primary/20" : ""
                 }`}
               >
                 <span
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-sm ${
+                  className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] sm:h-7 sm:w-7 sm:text-sm ${
                     isToday
                       ? "bg-primary font-bold text-primary-foreground"
                       : dayOfWeek === 0
@@ -184,8 +204,25 @@ export default function AdminCalendar() {
                   {day}
                 </span>
 
-                {/* Reservation indicators */}
-                <div className="mt-1 space-y-0.5">
+                {/* Mobile: dots only */}
+                {reservations.length > 0 && (
+                  <div className="mt-0.5 flex flex-wrap gap-0.5 sm:hidden">
+                    {reservations.slice(0, 4).map((r) => (
+                      <span
+                        key={r.id}
+                        className={`h-1.5 w-1.5 rounded-full ${statusColor[r.status] || "bg-muted-foreground"}`}
+                      />
+                    ))}
+                    {reservations.length > 4 && (
+                      <span className="text-[8px] leading-none text-muted-foreground/50">
+                        {`+${reservations.length - 4}`}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {/* Desktop: text indicators */}
+                <div className="mt-1 hidden space-y-0.5 sm:block">
                   {reservations.slice(0, 3).map((r) => (
                     <div
                       key={r.id}
@@ -214,7 +251,7 @@ export default function AdminCalendar() {
       {/* Side panel - selected date detail */}
       <div className="w-full shrink-0 lg:w-[320px]">
         <div className="rounded-xl border border-border bg-card">
-          <div className="border-b border-border px-5 py-4">
+          <div className="border-b border-border px-4 py-3 sm:px-5 sm:py-4">
             <h3 className="text-sm font-bold text-foreground">
               {selectedDate.replace(/-/g, ". ")}
             </h3>
@@ -225,13 +262,13 @@ export default function AdminCalendar() {
             </p>
           </div>
 
-          <div className="max-h-[500px] overflow-y-auto p-3">
+          <div className="max-h-[400px] overflow-y-auto p-2 sm:p-3 lg:max-h-[500px]">
             {selectedReservations.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-                  <CalendarEmpty className="h-5 w-5 text-muted-foreground/50" />
+              <div className="flex flex-col items-center justify-center py-8 text-center sm:py-12">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-secondary sm:h-12 sm:w-12">
+                  <CalendarEmptyIcon className="h-4 w-4 text-muted-foreground/50 sm:h-5 sm:w-5" />
                 </div>
-                <p className="text-sm text-muted-foreground/60">
+                <p className="text-xs text-muted-foreground/60 sm:text-sm">
                   이 날짜에는 예약이 없습니다
                 </p>
               </div>
@@ -240,10 +277,10 @@ export default function AdminCalendar() {
                 {selectedReservations.map((r) => (
                   <div
                     key={r.id}
-                    className="rounded-lg border border-border bg-background p-3.5 transition-colors hover:bg-secondary/30"
+                    className="rounded-lg border border-border bg-background p-3 transition-colors hover:bg-secondary/30 sm:p-3.5"
                   >
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="text-sm font-bold text-foreground">
+                      <span className="text-[13px] font-bold text-foreground sm:text-sm">
                         {r.memberName}
                       </span>
                       <span
@@ -262,12 +299,13 @@ export default function AdminCalendar() {
                             : "변경"}
                       </span>
                     </div>
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground sm:gap-4">
                       <span className="flex items-center gap-1">
                         <Clock className="h-3 w-3" />
                         {r.startTime} - {r.endTime}
                       </span>
-                      <span>{r.instructorName}</span>
+                      {r.type === "lesson" && <span>{r.instructorName}</span>}
+                      {r.type === "practice" && r.roomNumber && <span>{r.roomNumber}번 연습실</span>}
                     </div>
                     <div className="mt-1.5">
                       <span
@@ -288,25 +326,5 @@ export default function AdminCalendar() {
         </div>
       </div>
     </div>
-  )
-}
-
-function CalendarEmpty({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
   )
 }

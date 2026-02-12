@@ -46,11 +46,11 @@ export default function MembersPage() {
   }
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-foreground">회원 관리</h1>
+          <h1 className="font-serif text-xl font-bold text-foreground sm:text-2xl">회원 관리</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             총 {members.length}명의 회원
           </p>
@@ -222,10 +222,10 @@ function AddMemberModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/20 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-lg">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center bg-foreground/20 backdrop-blur-sm">
+      <div className="w-full max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-xl sm:max-w-md border border-border bg-card p-5 sm:p-6 shadow-lg">
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="font-serif text-lg font-bold text-foreground">회원 추가</h3>
+          <h3 className="font-serif text-base font-bold text-foreground sm:text-lg">회원 추가</h3>
           <button
             type="button"
             onClick={onClose}
@@ -338,10 +338,10 @@ function MemberDetailModal({
   onClose: () => void
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/20 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-lg">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center bg-foreground/20 backdrop-blur-sm">
+      <div className="w-full max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-xl sm:max-w-md border border-border bg-card p-5 sm:p-6 shadow-lg">
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="font-serif text-lg font-bold text-foreground">회원 정보</h3>
+          <h3 className="font-serif text-base font-bold text-foreground sm:text-lg">회원 정보</h3>
           <button
             type="button"
             onClick={onClose}
